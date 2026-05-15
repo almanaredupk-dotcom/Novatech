@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Compressor Pro</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Local Video Compression Studio</p>
+          <h1>Compress huge videos with precise quality control.</h1>
+          <p class="lede">
+            Upload videos up to 3 GB, choose how aggressive the compression should be, export to a folder on your computer,
+            and fine-tune codec, trim, audio, resolution, and final file size.
+          </p>
+          <div class="hero-points">
+            <span>Up to 3 GB</span>
+            <span>Quality or target-size mode</span>
+            <span>Download or save to custom folder</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="stat">
+            <strong id="healthMaxSize">3 GB</strong>
+            <span>Maximum source video</span>
+          </div>
+          <div class="stat">
+            <strong>FFmpeg-powered</strong>
+            <span>Works with most common video formats</span>
+          </div>
+          <div class="stat">
+            <strong>Advanced tools</strong>
+            <span>Codec switching, trimming, audio control, progress tracking</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">Step 1</p>
+              <h2>Compression settings</h2>
+            </div>
+            <span class="badge">Local processing</span>
+          </div>
+
+          <form id="compressForm">
+            <label class="file-drop" for="videoFile">
+              <input id="videoFile" name="video" type="file" accept="video/*,.mkv,.avi,.wmv,.webm,.mov,.flv,.m4v,.3gp,.ts,.mts" required />
+              <span class="file-title">Choose video</span>
+              <span class="file-subtitle">Drop a file here or click to browse. Supported size: up to 3 GB.</span>
+              <span id="fileName" class="file-meta">No file selected</span>
+            </label>
+
+            <div class="field-grid two-up">
+              <label class="field">
+                <span>Compression goal</span>
+                <select name="mode" id="mode">
+                  <option value="quality">Keep chosen quality</option>
+                  <option value="target-size">Hit a target file size</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Quality preset</span>
+                <select name="qualityPreset" id="qualityPreset">
+                  <option value="ultra">Ultra quality</option>
+                  <option value="high">High quality</option>
+                  <option value="balanced" selected>Balanced</option>
+                  <option value="compact">Compact</option>
+                  <option value="tiny">Tiny size</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Quality level: <strong id="qualityValue">72%</strong></span>
+                <input id="qualityPercent" name="qualityPercent" type="range" min="1" max="100" value="72" />
+                <small>Higher quality keeps more detail and creates a larger file.</small>
+              </label>
+            </div>
+
+            <div class="field-grid two-up" id="targetSizeFields" hidden>
+              <label class="field">
+                <span>Target size (MB)</span>
+                <input name="targetSizeMb" type="number" min="1" max="3072" value="25" />
+                <small>You can compress to very small files too, including below 25 MB.</small>
+              </label>
+              <label class="field">
+                <span>Encoding speed</span>
+                <select name="encodingSpeed">
+                  <option value="veryslow">Very slow, best compression</option>
+                  <option value="slow">Slow</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="faster">Faster</option>
+                  <option value="veryfast">Very fast</option>
+                </select>
+              </label>
+            </div>
+
+            <details class="advanced-card" open>
+              <summary>Advanced export options</summary>
+              <div class="field-grid two-up">
+                <label class="field">
+                  <span>Video codec</span>
+                  <select name="videoCodec">
+                    <option value="h264" selected>H.264 (best compatibility)</option>
+                    <option value="hevc">HEVC / H.265 (smaller files)</option>
+                    <option value="vp9">VP9 (web focused)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Container</span>
+                  <select name="container">
+                    <option value="mp4" selected>MP4</option>
+                    <option value="mkv">MKV</option>
+                    <option value="webm">WEBM</option>
+                    <option value="same">Keep source extension</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="field-grid three-up">
+                <label class="field">
+                  <span>Resolution</span>
+                  <select name="resolutionPreset">
+                    <option value="source" selected>Keep source</option>
+                    <option value="3840x2160">4K UHD</option>
+                    <option value="2560x1440">1440p</option>
+                    <option value="1920x1080">1080p</option>
+                    <option value="1280x720">720p</option>
+                    <option value="854x480">480p</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Frame rate cap</span>
+                  <select name="frameRateCap">
+                    <option value="source" selected>Keep source</option>
+                    <option value="60">60 fps</option>
+                    <option value="30">30 fps</option>
+                    <option value="24">24 fps</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Audio bitrate</span>
+                  <select name="audioBitrateKbps">
+                    <option value="192">192 kbps</option>
+                    <option value="160">160 kbps</option>
+                    <option value="128" selected>128 kbps</option>
+                    <option value="96">96 kbps</option>
+                    <option value="64">64 kbps</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="field-grid two-up">
+                <label class="field">
+                  <span>Trim start</span>
+                  <input name="trimStart" type="text" placeholder="00:00:00" />
+                  <small>Optional. Format: `hh:mm:ss`.</small>
+                </label>
+                <label class="field">
+                  <span>Trim end</span>
+                  <input name="trimEnd" type="text" placeholder="00:03:30" />
+                  <small>Optional. Stops export at this time.</small>
+                </label>
+              </div>
+
+              <div class="field-grid">
+                <label class="field field-inline">
+                  <input name="removeAudio" type="checkbox" value="true" />
+                  <span>Remove audio to save extra space</span>
+                </label>
+              </div>
+
+              <div class="field-grid">
+                <label class="field">
+                  <span>Save compressed video to this folder</span>
+                  <input
+                    name="outputDirectory"
+                    type="text"
+                    placeholder="C:\Users\YourName\Downloads\Compressed Videos"
+                  />
+                  <small>Leave blank to save inside the app's `outputs` folder, or enter any writable folder path on your computer.</small>
+                </label>
+              </div>
+            </details>
+
+            <div class="submit-row">
+              <button id="submitButton" type="submit">Start compression</button>
+              <p class="helper-note">The finished file will be available for browser download and saved to your chosen folder.</p>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel status-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">Step 2</p>
+              <h2>Job status</h2>
+            </div>
+            <span class="badge badge-soft" id="statusBadge">Idle</span>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-topline">
+              <strong id="statusTitle">Ready to compress</strong>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div id="progressFill"></div>
+            </div>
+            <p id="statusMessage" class="muted">
+              Pick a file, choose the quality you want, and start the job.
+            </p>
+          </div>
+
+          <div class="info-grid">
+            <article class="mini-panel">
+              <h3>Source</h3>
+              <p id="sourceInfo">No file uploaded yet.</p>
+            </article>
+            <article class="mini-panel">
+              <h3>Metadata</h3>
+              <p id="metadataInfo">Codec, resolution, and duration will appear here.</p>
+            </article>
+            <article class="mini-panel">
+              <h3>Compression stats</h3>
+              <p id="resultInfo">Size reduction and output details will appear here.</p>
+            </article>
+          </div>
+
+          <div class="download-actions">
+            <a id="downloadLink" class="button-link hidden" href="#" download>Download compressed video</a>
+            <p id="outputPath" class="muted output-path"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+  </html>
